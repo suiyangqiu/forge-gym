@@ -1,69 +1,81 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="daylight">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" id="themeColorMeta" content="#0A0A0A">
+<meta name="theme-color" id="themeColorMeta" content="#F6F2E7">
 <title>FORGE</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230A0A0A'/><text x='50' y='72' text-anchor='middle' font-family='Source Serif 4,Georgia,serif' font-style='italic' font-weight='400' font-size='72' fill='%23BF9B30'>f</text></svg>">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --px: "Press Start 2P", ui-monospace, monospace;
+  --serif: "Chakra Petch", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --sans: "Chakra Petch", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --tabbar-h: 60px;
 }
 
-/* Dark theme (default) */
-:root[data-theme="dark"] {
-  --bg: #0A0A0A;
-  --bg2: #141414;
-  --bg3: #1C1C1C;
-  --line: rgba(255,255,255,0.08);
-  --line2: rgba(255,255,255,0.14);
-  --text: #F5F5F0;
-  --text-dim: rgba(245,245,240,0.62);
-  --text-mute: rgba(245,245,240,0.38);
-  --accent: #BF9B30;
-  --accent-soft: rgba(191,155,48,0.14);
-  --accent-dim: rgba(191,155,48,0.55);
-  --on-accent: #0A0A0A;
-  --ok: #7BA05B;
-  --warn: #C97C3A;
-  --danger: #C04545;
-  --activity: #4FB6A5;
-  --activity-soft: rgba(79,182,165,0.14);
-  --shadow: rgba(0,0,0,0.5);
+/* ─── Arcade colour schemes ─────────────────────────────
+   Each scheme sets the arcade palette; the legacy names the rest of the
+   stylesheet uses (--bg, --accent, --text-dim ...) are derived from it below. */
+:root[data-theme="daylight"] {
+  --bg: #F6F2E7; --panel: #FFFFFF; --panel2: #EFE9DA; --line: #D6CCB6; --line2: #BFB397;
+  --lime: #4C8A0E; --pink: #C0168F; --cyan: #0A8590; --gold: #B07D06; --red: #D4304D;
+  --text: #1C1E30; --muted: #6C6E84; --well: #FBF8F0; --empty: #E7E0CF; --tab: #FFFFFF;
+  --on: #FFFFFF; --lime-sh: #2C5207; --gold-edge: #7A5604;
+  --g: 0; --scan: .035; --shadow: rgba(0,0,0,0.12); --overlay: rgba(28,30,48,0.45);
 }
-
-/* Light theme */
-:root[data-theme="light"] {
-  --bg: #FBFAF7;
-  --bg2: #FFFFFF;
-  --bg3: #F2EFE9;
-  --line: rgba(0,0,0,0.08);
-  --line2: rgba(0,0,0,0.14);
-  --text: #111111;
-  --text-dim: rgba(17,17,17,0.62);
-  --text-mute: rgba(17,17,17,0.38);
-  --accent: #B91C1C;
-  --accent-soft: rgba(185,28,28,0.08);
-  --accent-dim: rgba(185,28,28,0.55);
-  --on-accent: #FFFFFF;
-  --ok: #3F7D3F;
-  --warn: #B5591F;
-  --danger: #B91C1C;
-  --activity: #2A8A7A;
-  --activity-soft: rgba(42,138,122,0.10);
-  --shadow: rgba(0,0,0,0.12);
+:root[data-theme="dusk"] {
+  --bg: #262A3D; --panel: #2E3349; --panel2: #363B55; --line: #474D6B; --line2: #5A6185;
+  --lime: #B8D67E; --pink: #D897C8; --cyan: #8CCFD0; --gold: #E2C27E; --red: #E08F99;
+  --text: #DDE0EC; --muted: #9CA2BD; --well: #1F2233; --empty: #33384F; --tab: #212436;
+  --on: #22263A; --lime-sh: #7B9150; --gold-edge: #A88A4A;
+  --g: 0; --scan: .05; --shadow: rgba(0,0,0,0.4); --overlay: rgba(10,12,20,0.6);
+}
+:root[data-theme="neon"] {
+  --bg: #0A0C1C; --panel: #12163A; --panel2: #1A1F4D; --line: #2B3270; --line2: #3D4590;
+  --lime: #C6FF3D; --pink: #FF3DF0; --cyan: #3DFFF0; --gold: #FFD23D; --red: #FF4D6D;
+  --text: #E8ECFF; --muted: #8A92C9; --well: #000000; --empty: #14213A; --tab: #070918;
+  --on: #000000; --lime-sh: #5E7A10; --gold-edge: #A8800D;
+  --g: 1; --scan: .22; --shadow: rgba(0,0,0,0.6); --overlay: rgba(0,0,0,0.65);
+}
+:root[data-theme="sunset"] {
+  --bg: #2B1C3F; --panel: #3A2653; --panel2: #453060; --line: #5F457B; --line2: #775A96;
+  --lime: #FFB86B; --pink: #FF6F91; --cyan: #C49CFF; --gold: #FFD86B; --red: #FF6F91;
+  --text: #F8EAF3; --muted: #BBA5CB; --well: #20142F; --empty: #3A2653; --tab: #23162F;
+  --on: #2B1C3F; --lime-sh: #A8642C; --gold-edge: #A8862C;
+  --g: .5; --scan: .1; --shadow: rgba(0,0,0,0.5); --overlay: rgba(15,8,25,0.6);
+}
+:root[data-theme="bubblegum"] {
+  --bg: #FDF1F7; --panel: #FFFFFF; --panel2: #FBE6F0; --line: #EFCDE0; --line2: #DDACC7;
+  --lime: #2AA874; --pink: #EC4199; --cyan: #3C8CF0; --gold: #E8930C; --red: #E8466A;
+  --text: #3A2148; --muted: #977FA6; --well: #FFF8FB; --empty: #F6DCEA; --tab: #FFFFFF;
+  --on: #FFFFFF; --lime-sh: #17704C; --gold-edge: #A8660A;
+  --g: 0; --scan: .03; --shadow: rgba(58,33,72,0.12); --overlay: rgba(58,33,72,0.4);
+}
+/* Legacy names, derived from the active scheme */
+:root {
+  --bg2: var(--panel);
+  --bg3: var(--panel2);
+  --text-dim: color-mix(in srgb, var(--text) 72%, var(--bg));
+  --text-mute: var(--muted);
+  --accent: var(--lime);
+  --accent-soft: color-mix(in srgb, var(--lime) 12%, transparent);
+  --accent-dim: color-mix(in srgb, var(--lime) 55%, transparent);
+  --on-accent: var(--on);
+  --ok: var(--lime);
+  --warn: var(--gold);
+  --danger: var(--red);
+  --activity: var(--cyan);
+  --activity-soft: color-mix(in srgb, var(--cyan) 12%, transparent);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -862,7 +874,7 @@ button, input, select, textarea {
   cursor: pointer;
 }
 .settings-action.primary { border-color: var(--accent-dim); color: var(--accent); }
-.settings-action.danger { border-color: rgba(192,69,69,0.3); color: var(--danger); }
+.settings-action.danger { border-color: color-mix(in srgb, var(--danger) 35%, transparent); color: var(--danger); }
 .settings-action:active { background: var(--bg3); }
 
 .theme-seg {
@@ -886,7 +898,7 @@ button, input, select, textarea {
 /* ─── Modals ─────────────────────────────────────────── */
 .modal-overlay {
   position: fixed; inset: 0;
-  background: rgba(0,0,0,0.55);
+  background: var(--overlay);
   z-index: 500;
   display: flex; align-items: flex-end; justify-content: center;
   animation: fadeIn .15s ease;
@@ -1350,6 +1362,101 @@ body.sorting { cursor: grabbing; }
   display: flex; align-items: center; justify-content: center;
   font-family: var(--serif); font-style: italic; font-size: 14px;
 }
+
+/* ╔═══════════════════════════════════════════════════════╗
+   ║  ARCADE SKIN                                           ║
+   ║  Pixel headings, square edges, scanlines. Sits on top  ║
+   ║  of the base styles above; colours come from the       ║
+   ║  active scheme.                                        ║
+   ╚═══════════════════════════════════════════════════════╝ */
+*, *::before, *::after { border-radius: 0 !important; }
+body * { font-style: normal !important; }
+html, body { transition: background .3s; }
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 900;
+  opacity: var(--scan);
+  background: repeating-linear-gradient(0deg, transparent 0 2px, #000 2px 3px);
+}
+.px { font-family: var(--px); letter-spacing: .5px; }
+
+/* Pixel type for headings and labels */
+.head-eyebrow, .head-back, .head-action, .hero-kicker, .eyebrow, .divider-label,
+.tab-label, .day-card-num, .ex-num, .cal-nav, .rest-label, .settings-action,
+.modal-btn, .add-btn, .log-save, .log-field label, .stat-tile-label, .streak-label,
+.level-xp, .history-toggle button, .chart-stat-label {
+  font-family: var(--px); letter-spacing: .5px; text-transform: uppercase;
+}
+.head-eyebrow, .head-back, .hero-kicker, .eyebrow, .stat-tile-label, .streak-label, .chart-stat-label { font-size: 8px; }
+.head-action, .cal-nav { font-size: 9px; }
+.head-back svg { width: 12px; height: 12px; }
+.divider-label { font-size: 9px; letter-spacing: 1px; color: var(--lime); }
+.divider-line { height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 10px); }
+.hero-title {
+  font-family: var(--px); font-size: 20px; line-height: 1.45; letter-spacing: 0;
+  text-shadow: 3px 3px 0 var(--pink); text-transform: uppercase; word-break: break-word;
+}
+.hero-title em { color: var(--text); }
+.hero-sub { font-size: 14px; }
+.settings-action, .modal-btn { font-size: 9px; }
+.add-btn { font-size: 9px; border: 2px dashed var(--line2); }
+.empty { font-size: 14px; }
+
+/* Cards: square, 2px borders */
+.card, .day-card, .stat-tile, .streak-card, .level-bar, .modal-input, .log-input, .set-input, .settings-action,
+.sport-card, .intensity-pill, .format-pill, .guide-box, .pr-row, .meas-row { border-width: 2px; }
+.day-card { padding: 16px 18px; }
+.day-card:active { transform: translate(2px, 2px); }
+.day-card-name { font-family: var(--px); font-size: 12px; line-height: 1.5; text-transform: uppercase; letter-spacing: 0; }
+.day-card-num { color: var(--lime); font-size: 14px; text-shadow: 0 0 calc(8px * var(--g)) color-mix(in srgb, var(--lime) 55%, transparent); }
+.day-card-meta { font-size: 13px; }
+.day-card-arrow { font-family: var(--px); font-size: 9px; color: var(--on); background: var(--lime); padding: 8px; box-shadow: 3px 3px 0 var(--lime-sh); }
+
+/* Inputs + buttons */
+.log-input, .set-input, .modal-input { background: var(--well); font-family: var(--px); font-size: 15px; }
+.modal-input { font-family: var(--sans); font-size: 16px; }
+.log-input::placeholder, .set-input::placeholder { color: color-mix(in srgb, var(--pink) 65%, transparent); }
+.log-save, .modal-btn.confirm { background: var(--lime); color: var(--on); box-shadow: 4px 4px 0 var(--lime-sh); }
+.log-save:active, .modal-btn.confirm:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--lime-sh); opacity: 1; }
+.log-save { font-size: 11px; }
+.set-done-btn { border-width: 2px; }
+.modal { border-top: 2px solid var(--line2); }
+.toggle { border-width: 2px; background: var(--well); }
+.toggle::after { background: var(--muted); }
+.toggle.on { background: var(--well); border-color: var(--lime); }
+.toggle.on::after { background: var(--lime); }
+.toast { font-family: var(--px); font-size: 9px; letter-spacing: .5px; line-height: 1.6; }
+
+/* Tab bar */
+.tabbar { background: var(--tab); border-top: 2px solid var(--line); }
+.tab { color: var(--muted); }
+.tab.active { color: var(--lime); }
+.tab-label { font-size: 7px; color: currentColor; order: 2; }
+.tab.active .tab-label { color: var(--lime); font-weight: 400; }
+.tab-dot { order: 1; width: 16px; height: 16px; border: 2px solid currentColor; background: transparent; }
+.tab.active .tab-dot { background: var(--lime); box-shadow: 0 0 calc(8px * var(--g)) var(--lime); }
+
+/* Workout cards */
+.workout-vol { font-family: var(--px); font-size: 8px; color: var(--cyan); line-height: 1.8; text-transform: uppercase; }
+.workout-vol b { color: var(--cyan); font-weight: 400; }
+.exercise-card { border-bottom-width: 2px; }
+.exercise-card:first-child { border-top-width: 2px; }
+.exercise-card.done { background: color-mix(in srgb, var(--lime) 5%, var(--bg)); }
+.ex-num { font-size: 10px; padding-top: 3px; }
+.ex-name { font-weight: 700; font-size: 17px; }
+
+/* ME: colour scheme picker */
+.theme-seg { flex-shrink: 0; }
+.theme-seg button { white-space: nowrap; }
+.settings-row .settings-label-text { min-width: 0; }
+.theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 0 12px; }
+.theme-card { border: 2px solid var(--line); background: var(--panel); padding: 8px; cursor: pointer; text-align: left; color: var(--text); }
+.theme-card.on { border-color: var(--lime); box-shadow: 3px 3px 0 var(--lime-sh); }
+.theme-prev { height: 50px; position: relative; margin-bottom: 8px; display: flex; align-items: flex-end; gap: 4px; padding: 6px; border: 1px solid rgba(0,0,0,0.12); }
+.theme-prev i { width: 13px; height: 13px; }
+.theme-prev b { position: absolute; top: 6px; left: 6px; right: 6px; height: 6px; }
+.theme-name { font-family: var(--px); font-size: 7px; display: flex; justify-content: space-between; gap: 6px; }
+.theme-desc { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.25; }
+
 </style>
 </head>
 <body>
@@ -1585,19 +1692,19 @@ body.sorting { cursor: grabbing; }
 <!-- Tab bar -->
 <div class="tabbar" id="tabbar">
   <button class="tab active" data-tab="today" onclick="navTab('today')">
-    <span class="tab-label">Today</span>
+    <span class="tab-label">Play</span>
     <span class="tab-dot"></span>
   </button>
   <button class="tab" data-tab="journal" onclick="navTab('journal')">
-    <span class="tab-label">Journal</span>
+    <span class="tab-label">Log</span>
     <span class="tab-dot"></span>
   </button>
   <button class="tab" data-tab="trends" onclick="navTab('trends')">
-    <span class="tab-label">Trends</span>
+    <span class="tab-label">Stats</span>
     <span class="tab-dot"></span>
   </button>
   <button class="tab" data-tab="you" onclick="navTab('you')">
-    <span class="tab-label">You</span>
+    <span class="tab-label">Me</span>
     <span class="tab-dot"></span>
   </button>
 </div>
@@ -1623,7 +1730,9 @@ let currentDayId = null;
 let currentRehabRoutineId = null;
 let checkedExercises = new Set(); // session-only
 let API_URL = localStorage.getItem('forge_api_url') || '';
-let theme = localStorage.getItem('forge_theme') || 'system';
+// Colour scheme id, or 'system' (Dusk when the phone is dark, Daylight when light).
+// Older builds stored 'dark' / 'light'; those fall back to the default (Daylight).
+let theme = localStorage.getItem('forge_theme');
 let restTimerSec = parseInt(localStorage.getItem('forge_rest_sec') || '90');
 let restTimerEnabled = localStorage.getItem('forge_rest_enabled') === '1';
 let units = localStorage.getItem('forge_units') || 'kg'; // 'kg' or 'lb'
@@ -1670,9 +1779,19 @@ function toast(msg) {
 // ╔═══════════════════════════════════════════════════════════╗
 // ║  THEME                                                     ║
 // ╚═══════════════════════════════════════════════════════════╝
+const THEMES = [
+  { id: 'daylight', name: 'Daylight', dark: false, desc: 'Arcade cabinet on paper.', sw: ['#F6F2E7', '#0A8590', '#4C8A0E', '#C0168F', '#B07D06'] },
+  { id: 'dusk', name: 'Dusk', dark: true, desc: 'Gentle dark. Muted colours, no glow.', sw: ['#262A3D', '#8CCFD0', '#B8D67E', '#D897C8', '#E2C27E'] },
+  { id: 'neon', name: 'Neon', dark: true, desc: 'Full glow, deep night.', sw: ['#0A0C1C', '#3DFFF0', '#C6FF3D', '#FF3DF0', '#FFD23D'] },
+  { id: 'sunset', name: 'Sunset', dark: true, desc: 'Warm synthwave dusk.', sw: ['#2B1C3F', '#C49CFF', '#FFB86B', '#FF6F91', '#FFD86B'] },
+  { id: 'bubblegum', name: 'Bubblegum', dark: false, desc: 'Pastel arcade, no glare.', sw: ['#FDF1F7', '#3C8CF0', '#2AA874', '#EC4199', '#E8930C'] },
+];
+const DEFAULT_THEME = 'daylight';
+if (theme !== 'system' && !THEMES.some(t => t.id === theme)) theme = DEFAULT_THEME;
+
 function resolveTheme(t) {
   if (t === 'system') {
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dusk' : 'daylight';
   }
   return t;
 }
@@ -1680,7 +1799,8 @@ function applyTheme() {
   const resolved = resolveTheme(theme);
   document.documentElement.setAttribute('data-theme', resolved);
   const meta = document.getElementById('themeColorMeta');
-  if (meta) meta.setAttribute('content', resolved === 'light' ? '#FBFAF7' : '#0A0A0A');
+  const t = THEMES.find(x => x.id === resolved);
+  if (meta && t) meta.setAttribute('content', t.sw[0]);
 }
 function setTheme(t) {
   theme = t;
@@ -1688,10 +1808,11 @@ function setTheme(t) {
   applyTheme();
   if (currentView === 'you') renderYou();
 }
-window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
-  if (theme === 'system') applyTheme();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  if (theme === 'system') { applyTheme(); if (currentView === 'you') renderYou(); }
 });
 applyTheme();
+
 
 // ╔═══════════════════════════════════════════════════════════╗
 // ║  STORAGE / SYNC                                            ║
@@ -2285,7 +2406,6 @@ function exerciseCardHTML(ex, i) {
   const todayLogs = getTodayLogsFor(ex.id).sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
   const setByset = !!ex.trackEachSet;
   const targetSets = parseInt(ex.sets) || 3;
-
   let logHTML = '';
   if (setByset) {
     // Render N rows
@@ -3145,12 +3265,18 @@ function renderYou() {
   const prefs = document.getElementById('prefsSection');
   prefs.innerHTML = `
     <div class="settings-row flat">
-      <span class="settings-label-text">Appearance</span>
+      <span class="settings-label-text">Colour scheme
+        <span class="settings-value">· match system uses Dusk in dark mode, Daylight in light</span></span>
       <div class="theme-seg">
-        <button class="${theme === 'system' ? 'active' : ''}" onclick="setTheme('system')">System</button>
-        <button class="${theme === 'light' ? 'active' : ''}" onclick="setTheme('light')">Light</button>
-        <button class="${theme === 'dark' ? 'active' : ''}" onclick="setTheme('dark')">Dark</button>
+        <button class="${theme === 'system' ? 'active' : ''}" onclick="setTheme('system')">Match system</button>
       </div>
+    </div>
+    <div class="theme-grid">${THEMES.map(t => `
+      <button class="theme-card ${resolveTheme(theme) === t.id ? 'on' : ''}" onclick="setTheme('${t.id}')">
+        <div class="theme-prev" style="background:${t.sw[0]}"><b style="background:${t.sw[1]}"></b><i style="background:${t.sw[2]}"></i><i style="background:${t.sw[3]}"></i><i style="background:${t.sw[4]}"></i></div>
+        <div class="theme-name"><span>${t.name}${t.id === DEFAULT_THEME ? ' ★' : ''}</span><span>${t.dark ? 'Dark' : 'Light'}</span></div>
+        <div class="theme-desc">${t.desc}</div>
+      </button>`).join('')}
     </div>
     <div class="settings-row flat">
       <span class="settings-label-text">Units</span>
