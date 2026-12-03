@@ -18,7 +18,11 @@ It's a single HTML file. No frameworks, no build steps, no accounts needed (exce
 - **Trends** - body weight trendline, weekly volume bar chart (last 8 weeks), top PRs across all lifts
 - **Journal** - month-view calendar of completed sessions; tap a day to see what you did
 - **Edit anything** - rename exercises, adjust sets/rep ranges, and all historical logs update to match
-- **Light, dark, and system themes** - editorial design language with a serif headline + clean sans body
+- **Arcade look** - pixel headings, square edges and a game layer: XP for every set, levels, a combo streak, daily quests, and a "NEW HI-SCORE" banner when you beat a record
+- **Five colour schemes** - Daylight (default), Dusk, Neon, Sunset and Bubblegum, or match your phone's light/dark setting (Dusk in dark mode, Daylight in light)
+- **Today so far** - everything you've done today (lifts across all workout days, warm-ups, activities) in one list on the Play tab
+- **Blind reps** - hides last session's and your PR's reps until you log the first set of that exercise, so you aim for as many as possible instead of anchoring on last time (on by default, toggle in Me or on the workout screen)
+- **Rehab + warm-up first** - your warm-up and rehab routines sit above the workout days, since you do them before lifting
 - **Units toggle** - kg or lb
 - **Google Sheets sync** - optional cloud backup to your own Google Sheet (you own the data, always)
 - **Export/Import** - full JSON data export and import
@@ -59,10 +63,12 @@ No dependencies. No build step. No configuration.
 
 The app has four tabs along the bottom:
 
-- **Today** - pick a workout day and start logging
-- **Journal** - month calendar of past sessions
-- **Trends** - body weight, weekly volume, measurements, and top PRs
-- **You** - sync, theme, units, rest timer, workout day management, install guide, data export/import
+- **Play** - your level and XP, combo streak, today so far, warm-up routines, daily quests, then pick a workout day
+- **Log** - month calendar of past sessions
+- **Stats** - body weight, weekly volume, measurements, and top PRs
+- **Me** - sync, colour scheme, blind reps, units, rest timer, workout day management, install guide, data export/import
+
+XP is worked out from your logs every time the app renders (nothing extra is stored or synced): each set earns XP scaled by weight x reps, beating a record adds a bonus, warm-ups and activities earn a flat amount, and finishing a daily quest adds its reward.
 
 Workout sessions and per-exercise history are full-screen views (the tab bar hides while you're in them, so the rest timer can dock at the bottom).
 
