@@ -1405,7 +1405,14 @@ body::after {
 /* Cards: square, 2px borders */
 .card, .day-card, .stat-tile, .streak-card, .level-bar, .modal-input, .log-input, .set-input, .settings-action,
 .sport-card, .intensity-pill, .format-pill, .guide-box, .pr-row, .meas-row { border-width: 2px; }
-.day-card { padding: 16px 18px; }
+.day-card {
+  padding: 16px 18px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center;
+}
+.day-card > * { grid-column: 1; }
+.day-card > .day-card-arrow { grid-column: 2; grid-row: 1 / span 4; position: static; transform: none; align-self: center; margin-top: 14px; }
+.day-card > .drag-handle { position: absolute; }
+.day-card-name { overflow-wrap: anywhere; }
 .day-card:active { transform: translate(2px, 2px); }
 .day-card-name { font-family: var(--px); font-size: 12px; line-height: 1.5; text-transform: uppercase; letter-spacing: 0; }
 .day-card-num { color: var(--lime); font-size: 14px; text-shadow: 0 0 calc(8px * var(--g)) color-mix(in srgb, var(--lime) 55%, transparent); }
