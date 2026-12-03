@@ -1534,6 +1534,7 @@ body::after {
 .stage-pips i.on { background: var(--lime); }
 
 /* Workout: blind toggle + exercise card extras */
+.blind-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 22px 0; padding: 10px 12px; border: 2px dashed var(--line2); font-size: 13px; color: var(--muted); }
 .workout-vol { font-family: var(--px); font-size: 8px; color: var(--cyan); line-height: 1.8; text-transform: uppercase; }
 .workout-vol b { color: var(--cyan); font-weight: 400; }
 .exercise-card { border-bottom-width: 2px; }
@@ -1544,6 +1545,15 @@ body::after {
 .hp { display: flex; gap: 3px; align-self: center; }
 .hp i { width: 12px; height: 12px; border: 2px solid var(--red); background: var(--red); box-shadow: 0 0 calc(6px * var(--g)) color-mix(in srgb, var(--red) 55%, transparent); }
 .hp i.off { background: transparent; box-shadow: none; border-color: var(--line); }
+.ex-last { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 10px; font-size: 13px; }
+.ex-last .lab { font-family: var(--px); font-size: 7px; color: var(--muted); text-transform: uppercase; }
+.ex-last .val { font-weight: 600; }
+.ex-last .pr { color: var(--gold); }
+.mystery { font-family: var(--px); font-size: 10px; color: var(--pink); animation: glitch 1.6s infinite; }
+@keyframes glitch { 0%, 90%, 100% { transform: none; } 92% { transform: translateX(2px); color: var(--cyan); } 95% { transform: translateX(-2px); } }
+.blind-tag { text-transform: uppercase; font-family: var(--px); font-size: 6px; color: var(--on); background: var(--pink); padding: 3px 5px; }
+.reveal { animation: revealIn .6s steps(6); }
+@keyframes revealIn { 0% { opacity: 0; filter: blur(4px); } 100% { opacity: 1; filter: none; } }
 
 /* FX: XP float + banner */
 .xp-float { position: fixed; z-index: 950; font-family: var(--px); font-size: 13px; color: var(--gold); text-shadow: 2px 2px 0 var(--on); pointer-events: none; animation: xpUp 1s steps(10) forwards; }
@@ -1567,7 +1577,7 @@ body::after {
 .theme-desc { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.25; }
 
 @media (prefers-reduced-motion: reduce) {
-  .week-strip span.today, .xp-float, .banner { animation: none; }
+  .mystery, .week-strip span.today, .reveal, .xp-float, .banner { animation: none; }
 }
 </style>
 </head>
@@ -1694,6 +1704,10 @@ body::after {
   </div>
   <div class="workout-meta">
     <span class="workout-vol" id="workoutVol"></span>
+  </div>
+  <div class="blind-row">
+    <span>Blind mode: hide last reps until your first set</span>
+    <button class="toggle" id="blindToggle" onclick="setBlindReps(!blindReps)" aria-label="Blind mode"></button>
   </div>
   <div class="exercise-list" id="exerciseList"></div>
   <button class="add-btn" onclick="showAddExerciseModal()">+ Add exercise</button>
@@ -1837,6 +1851,8 @@ let API_URL = localStorage.getItem('forge_api_url') || '';
 // Colour scheme id, or 'system' (Dusk when the phone is dark, Daylight when light).
 // Older builds stored 'dark' / 'light'; those fall back to the default (Daylight).
 let theme = localStorage.getItem('forge_theme');
+// Blind reps: hide last session's / PR reps until the first set of that exercise today (default on)
+let blindReps = localStorage.getItem('forge_blind_reps') !== '0';
 let restTimerSec = parseInt(localStorage.getItem('forge_rest_sec') || '90');
 let restTimerEnabled = localStorage.getItem('forge_rest_enabled') === '1';
 let units = localStorage.getItem('forge_units') || 'kg'; // 'kg' or 'lb'
@@ -1917,6 +1933,12 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () 
 });
 applyTheme();
 
+function setBlindReps(on) {
+  blindReps = !!on;
+  localStorage.setItem('forge_blind_reps', on ? '1' : '0');
+  if (currentView === 'you') renderYou();
+  if (document.getElementById('viewWorkout').classList.contains('active')) renderWorkout();
+}
 
 // ╔═══════════════════════════════════════════════════════════╗
 // ║  STORAGE / SYNC                                            ║
@@ -2194,7 +2216,7 @@ function questsFor(d) {
   return [
     { label: 'Warm up before you lift', progress: warmedFirst ? 1 : 0, goal: 1, xp: 40 },
     { label: `Log ${QUEST_SETS} working sets`, progress: Math.min(d.sets, QUEST_SETS), goal: QUEST_SETS, xp: 80 },
-    { label: 'Set a new record', progress: Math.min(d.prs, 1), goal: 1, xp: 120 },
+    { label: blindReps ? 'Beat a record blind' : 'Set a new record', progress: Math.min(d.prs, 1), goal: 1, xp: 120 },
   ].map(q => ({ ...q, done: q.progress >= q.goal }));
 }
 
@@ -2625,6 +2647,7 @@ function renderWorkout() {
   document.getElementById('workoutVol').innerHTML = targetTotal
     ? `<b>${todayLogs.length}/${targetTotal}</b> sets · <b>${hiScores}</b> hi-score${hiScores === 1 ? '' : 's'} · <b>+${dayXp}</b> XP${vol ? ` · ${Math.round(vol).toLocaleString()} ${units}` : ''}`
     : '';
+  document.getElementById('blindToggle').classList.toggle('on', blindReps);
 
   const list = document.getElementById('exerciseList');
   if (!day.exercises || day.exercises.length === 0) {
@@ -2650,6 +2673,20 @@ function exerciseCardHTML(ex, i) {
   const todayLogs = getTodayLogsFor(ex.id).sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
   const setByset = !!ex.trackEachSet;
   const targetSets = parseInt(ex.sets) || 3;
+  // Blind reps: previous reps stay hidden until the first set of this exercise is logged today
+  const hideReps = blindReps && todayLogs.length === 0;
+  const justRevealed = revealedNow.delete(ex.id);
+  const last = getLastSessionTop(ex.id);
+  const repsOrMystery = (r) => hideReps ? `<span class="mystery">???</span>` : `<span class="${justRevealed ? 'reveal' : ''}">${r}</span>`;
+  let lastHTML = '';
+  if (last || pr) {
+    lastHTML = `<div class="ex-last">
+      ${last ? `<span class="lab">Last</span><span class="val">${last.weight}${units} × ${repsOrMystery(last.reps)}</span>` : ''}
+      ${pr ? `<span class="lab">PR</span><span class="val pr">${pr.weight}${units}${hideReps ? '' : ` × ${repsOrMystery(pr.reps)}`}</span>` : ''}
+      ${hideReps ? '<span class="blind-tag">Go blind</span>' : ''}
+    </div>`;
+  }
+
   let logHTML = '';
   if (setByset) {
     // Render N rows
@@ -2686,7 +2723,7 @@ function exerciseCardHTML(ex, i) {
         </div>
         <div class="log-field">
           <label>Reps</label>
-          <input class="log-input" type="number" inputmode="numeric" id="reps-${ex.id}" value="${rDef}" placeholder="${pr ? pr.reps : '—'}">
+          <input class="log-input" type="number" inputmode="numeric" id="reps-${ex.id}" value="${rDef}" placeholder="${hideReps ? 'max' : (pr ? pr.reps : '—')}">
         </div>
         <button class="log-save" onclick="logSet('${currentDayId}', '${ex.id}', '${esc(ex.name)}', null)">Log</button>
       </div>
@@ -2705,7 +2742,6 @@ function exerciseCardHTML(ex, i) {
           <div class="ex-name">${esc(ex.name)}</div>
           <div class="ex-spec">
             <span>${targetSets} × ${esc(ex.repRange || '—')}${todaySetsLabel}</span>
-            ${pr ? `<span class="pr-tag">PR · ${pr.weight}${units} × ${pr.reps}</span>` : ''}
             ${shareTag}
           </div>
         </div>
@@ -2714,6 +2750,7 @@ function exerciseCardHTML(ex, i) {
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l6 6L20 6"/></svg>
         </button>
       </div>
+      ${lastHTML}
       ${logHTML}
       <div class="ex-tools">
         <button class="ex-tool" onclick="navHistory('${ex.id}', '${esc(ex.name)}')">View history →</button>
@@ -2755,6 +2792,7 @@ async function logSet(dayId, exId, exName, setIndex) {
     : document.querySelector(`[data-set-row="${exId}-${setIndex}"] .set-done-btn`);
   const rect = btn ? btn.getBoundingClientRect() : null;
   const levelBefore = levelInfo(computeXpLedger().total).level;
+  if (blindReps && getTodaySetCount(exId) === 0) revealedNow.add(exId);
 
   const saved = await addLogToServer(entry);
   checkedExercises.add(exId);
@@ -2820,6 +2858,22 @@ function restStop() {
 // ╔═══════════════════════════════════════════════════════════╗
 // ║  PR DETECTION                                              ║
 // ╚═══════════════════════════════════════════════════════════╝
+// Exercises whose reps were just revealed by their first set (plays the reveal animation once)
+const revealedNow = new Set();
+
+// Top set (heaviest, then most reps) of the most recent session before today
+function getLastSessionTop(exerciseId) {
+  const startOfToday = new Date(); startOfToday.setHours(0, 0, 0, 0);
+  const prev = logs.filter(l => l.exerciseId === exerciseId && new Date(l.timestamp) < startOfToday);
+  if (prev.length === 0) return null;
+  const latest = prev.reduce((m, l) => new Date(l.timestamp) > new Date(m.timestamp) ? l : m);
+  const session = prev.filter(l => sameDay(new Date(l.timestamp), new Date(latest.timestamp)));
+  return session.reduce((b, l) => {
+    const w = parseFloat(l.weight), r = parseInt(l.reps), bw = parseFloat(b.weight), br = parseInt(b.reps);
+    return (w > bw || (w === bw && r > br)) ? l : b;
+  });
+}
+
 function xpFloat(text, x, y) {
   const el = document.createElement('div');
   el.className = 'xp-float';
@@ -3552,6 +3606,14 @@ function renderYou() {
         <div class="theme-name"><span>${t.name}${t.id === DEFAULT_THEME ? ' ★' : ''}</span><span>${t.dark ? 'Dark' : 'Light'}</span></div>
         <div class="theme-desc">${t.desc}</div>
       </button>`).join('')}
+    </div>
+    <div class="settings-row flat">
+      <span class="settings-label-text">Blind reps
+        <span class="settings-value">· hide last reps until your first set of each exercise</span></span>
+      <div class="theme-seg">
+        <button class="${blindReps ? '' : 'active'}" onclick="setBlindReps(false)">Off</button>
+        <button class="${blindReps ? 'active' : ''}" onclick="setBlindReps(true)">On</button>
+      </div>
     </div>
     <div class="settings-row flat">
       <span class="settings-label-text">Units</span>
