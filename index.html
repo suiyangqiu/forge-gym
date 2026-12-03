@@ -1435,7 +1435,105 @@ body::after {
 .tab-dot { order: 1; width: 16px; height: 16px; border: 2px solid currentColor; background: transparent; }
 .tab.active .tab-dot { background: var(--lime); box-shadow: 0 0 calc(8px * var(--g)) var(--lime); }
 
-/* Workout cards */
+/* Section heading (Today) */
+.sec {
+  font-family: var(--px); font-size: 9px; color: var(--lime); text-transform: uppercase;
+  margin: 24px 22px 10px; display: flex; align-items: center; gap: 8px;
+}
+.sec::after { content: ''; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 10px); }
+.sec-n { color: var(--muted); }
+
+/* HUD */
+.hud { display: flex; align-items: center; gap: 10px; margin: 6px 22px 12px; }
+.hud-lv {
+  width: 54px; height: 54px; border: 3px solid var(--lime); flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--lime) 8%, transparent);
+  box-shadow: 0 0 calc(12px * var(--g)) color-mix(in srgb, var(--lime) 40%, transparent);
+}
+.hud-lv small { font-family: var(--px); font-size: 7px; color: var(--lime); }
+.hud-lv b { font-family: var(--px); font-size: 16px; color: var(--lime); margin-top: 4px; font-weight: 400; text-shadow: 0 0 calc(8px * var(--g)) var(--lime); }
+.hud-mid { flex: 1; min-width: 0; }
+.hud-name { font-family: var(--px); font-size: 8px; color: var(--muted); margin-bottom: 7px; display: flex; justify-content: space-between; gap: 8px; }
+.xpbar { height: 14px; border: 2px solid var(--cyan); display: flex; gap: 2px; padding: 2px; background: var(--well); }
+.xpbar i { flex: 1; background: var(--empty); }
+.xpbar i.on { background: var(--cyan); box-shadow: 0 0 calc(6px * var(--g)) var(--cyan); }
+.coin { display: flex; align-items: center; gap: 6px; font-family: var(--px); font-size: 10px; color: var(--gold); flex-shrink: 0; }
+.coin::before { content: ''; width: 12px; height: 12px; background: var(--gold); box-shadow: 0 0 0 2px var(--gold-edge) inset, 0 0 calc(8px * var(--g)) var(--gold); }
+
+/* Combo streak */
+.combo {
+  margin: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  border: 2px solid var(--pink); padding: 10px 12px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pink) 13%, transparent), transparent);
+  box-shadow: 0 0 calc(14px * var(--g)) color-mix(in srgb, var(--pink) 20%, transparent);
+}
+.combo-label { font-family: var(--px); font-size: 8px; color: var(--pink); text-transform: uppercase; }
+.combo-num { font-family: var(--px); font-size: 18px; color: var(--text); margin-top: 8px; text-shadow: 0 0 calc(10px * var(--g)) var(--pink); }
+.combo-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.week-strip { display: flex; gap: 4px; flex-shrink: 0; }
+.week-strip span { width: 15px; height: 15px; border: 2px solid var(--line); font-family: var(--px); font-size: 6px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.week-strip span.on { background: var(--pink); border-color: var(--pink); color: var(--on); box-shadow: 0 0 calc(6px * var(--g)) var(--pink); }
+.week-strip span.rest { border-style: dashed; border-color: var(--pink); }
+.week-strip span.today { border-color: var(--text); animation: blink 1s steps(2) infinite; }
+.week-strip span.today.on { border-color: var(--pink); }
+@keyframes blink { 50% { border-color: var(--line); } }
+.stat-grid .stat-tile-num { font-family: var(--px); font-size: 13px; letter-spacing: 0; }
+.stat-grid .stat-tile-num em { color: var(--lime); }
+.stat-grid .stat-tile-num .unit { font-family: var(--px); font-size: 7px; }
+
+/* Today so far */
+.runlog {
+  margin: 0 22px; border: 2px solid var(--cyan); padding: 10px 12px;
+  background: color-mix(in srgb, var(--cyan) 5%, var(--bg));
+  box-shadow: 0 0 calc(14px * var(--g)) color-mix(in srgb, var(--cyan) 14%, transparent);
+}
+.runlog-head { display: flex; justify-content: space-between; gap: 8px; font-family: var(--px); font-size: 7px; color: var(--cyan); margin-bottom: 6px; text-transform: uppercase; }
+.run-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px dashed color-mix(in srgb, var(--cyan) 30%, transparent); }
+.run-row:first-of-type { border-top: 0; }
+.run-row.tap { cursor: pointer; }
+.run-ico { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--px); font-size: 8px; border: 2px solid; }
+.run-ico.l { border-color: var(--lime); color: var(--lime); }
+.run-ico.r { border-color: var(--pink); color: var(--pink); }
+.run-ico.a { border-color: var(--cyan); color: var(--cyan); font-size: 11px; }
+.run-name { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; line-height: 1.2; }
+.run-name small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; margin-top: 2px; }
+.run-xp { font-family: var(--px); font-size: 8px; color: var(--gold); flex-shrink: 0; }
+.run-pr { text-transform: uppercase; font-family: var(--px); font-size: 6px; background: var(--gold); color: var(--on); padding: 2px 4px; margin-left: 6px; vertical-align: 2px; }
+.run-empty { font-size: 13px; color: var(--muted); padding: 4px 0; }
+
+/* Stage 0: warm-up */
+.stage0 { margin: 0 22px; border: 2px solid var(--pink); background: var(--panel); }
+.stage0-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; background: color-mix(in srgb, var(--pink) 10%, transparent); border-bottom: 2px solid var(--pink); }
+.stage0-head .px { font-size: 8px; color: var(--pink); text-transform: uppercase; }
+.stage0-manage { font-family: var(--px); font-size: 7px; color: var(--muted); background: none; border: 1px solid var(--line2); padding: 4px 6px; cursor: pointer; text-transform: uppercase; }
+.rh { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-top: 1px solid var(--line); cursor: pointer; width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; color: var(--text); }
+.rh:first-of-type { border-top: 0; }
+.rh-box { width: 20px; height: 20px; border: 3px solid var(--pink); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.rh.part .rh-box::after { content: ''; width: 6px; height: 6px; background: var(--pink); }
+.rh.done .rh-box { background: var(--pink); box-shadow: 0 0 calc(8px * var(--g)) var(--pink); }
+.rh.done .rh-box::after { content: ''; width: 6px; height: 6px; background: var(--on); }
+.rh-name { flex: 1; min-width: 0; font-weight: 600; font-size: 15px; }
+.rh.done .rh-name { color: var(--muted); text-decoration: line-through; }
+.rh-t { font-family: var(--px); font-size: 7px; color: var(--muted); flex-shrink: 0; }
+
+/* Daily quests */
+.quests { margin: 0 22px; }
+.quest { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.quest-b { font-family: var(--px); font-size: 8px; width: 26px; color: var(--muted); flex-shrink: 0; }
+.quest.done .quest-b { color: var(--lime); }
+.quest-l { flex: 1; font-size: 14px; }
+.quest.done .quest-l { color: var(--muted); }
+.quest-bar { height: 6px; background: var(--well); border: 1px solid var(--line); margin-top: 4px; }
+.quest-bar i { display: block; height: 100%; background: var(--lime); }
+.quest-x { font-family: var(--px); font-size: 8px; color: var(--gold); }
+
+/* Day-card stage pips */
+.stage-pips { display: flex; gap: 3px; margin-top: 8px; flex-wrap: wrap; }
+.stage-pips i { width: 10px; height: 6px; background: var(--line); }
+.stage-pips i.on { background: var(--lime); }
+
+/* Workout: blind toggle + exercise card extras */
 .workout-vol { font-family: var(--px); font-size: 8px; color: var(--cyan); line-height: 1.8; text-transform: uppercase; }
 .workout-vol b { color: var(--cyan); font-weight: 400; }
 .exercise-card { border-bottom-width: 2px; }
@@ -1443,6 +1541,17 @@ body::after {
 .exercise-card.done { background: color-mix(in srgb, var(--lime) 5%, var(--bg)); }
 .ex-num { font-size: 10px; padding-top: 3px; }
 .ex-name { font-weight: 700; font-size: 17px; }
+.hp { display: flex; gap: 3px; align-self: center; }
+.hp i { width: 12px; height: 12px; border: 2px solid var(--red); background: var(--red); box-shadow: 0 0 calc(6px * var(--g)) color-mix(in srgb, var(--red) 55%, transparent); }
+.hp i.off { background: transparent; box-shadow: none; border-color: var(--line); }
+
+/* FX: XP float + banner */
+.xp-float { position: fixed; z-index: 950; font-family: var(--px); font-size: 13px; color: var(--gold); text-shadow: 2px 2px 0 var(--on); pointer-events: none; animation: xpUp 1s steps(10) forwards; }
+@keyframes xpUp { to { transform: translateY(-70px); opacity: 0; } }
+.banner { position: fixed; left: 0; right: 0; top: 40%; z-index: 960; text-align: center; pointer-events: none; animation: bannerIn 1.8s forwards; }
+.banner div { display: inline-block; text-transform: uppercase; font-family: var(--px); font-size: 15px; color: var(--on); background: var(--gold); padding: 14px 18px; box-shadow: 6px 6px 0 var(--pink); }
+.banner.lv div { background: var(--lime); }
+@keyframes bannerIn { 0% { transform: scale(0); } 10% { transform: scale(1.15); } 18% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
 
 /* ME: colour scheme picker */
 .theme-seg { flex-shrink: 0; }
@@ -1457,6 +1566,9 @@ body::after {
 .theme-name { font-family: var(--px); font-size: 7px; display: flex; justify-content: space-between; gap: 6px; }
 .theme-desc { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.25; }
 
+@media (prefers-reduced-motion: reduce) {
+  .week-strip span.today, .xp-float, .banner { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -1468,26 +1580,18 @@ body::after {
     <span class="head-eyebrow" id="todayDate">today</span>
     <button class="head-action" onclick="navTab('you')">Setup</button>
   </div>
-  <div class="hero">
-    <div class="hero-kicker" id="todayGreeting">Good day.</div>
-    <div class="hero-title" id="todayTitle">What will you <em>build</em>?</div>
-    <div class="hero-sub" id="todaySub">Pick a workout day below to begin.</div>
-  </div>
   <div id="todayStats"></div>
-  <div class="divider">
-    <div class="divider-line"></div>
-    <div class="divider-label">Workout Days</div>
-    <div class="divider-line"></div>
-  </div>
+  <div class="sec">Today so far <span class="sec-n" id="soFarCount"></span></div>
+  <div id="todaySoFar"></div>
+  <div class="sec">Stage 0 · Warm-up <span class="sec-n" id="warmupCount"></span></div>
+  <div id="warmupStage"></div>
+  <div class="sec">Daily quests</div>
+  <div class="quests" id="questList"></div>
+  <div class="sec">Select stage</div>
   <div class="day-list" id="dayList"></div>
   <button class="add-btn" onclick="showAddDayModal()">+ Add a workout day</button>
   <div class="rehab-link-wrap">
-    <button class="rehab-link" onclick="navRehab()">
-      <span class="rehab-link-label">Rehab + warm-up</span>
-      <span class="rehab-link-meta" id="rehabLinkMeta">supporting work</span>
-      <span class="rehab-link-arrow">→</span>
-    </button>
-    <button class="rehab-link" onclick="showStatusDayModal()" style="margin-top:10px;">
+    <button class="rehab-link" onclick="showStatusDayModal()">
       <span class="rehab-link-label">Rest / injured day</span>
       <span class="rehab-link-meta" id="statusLinkMeta">keep your streak alive</span>
       <span class="rehab-link-arrow">＋</span>
@@ -2019,37 +2123,15 @@ function navRehabRoutine(routineId) {
 // ╚═══════════════════════════════════════════════════════════╝
 function renderToday() {
   const now = new Date();
-  const hour = now.getHours();
-  let greeting = 'Good evening.';
-  if (hour < 12) greeting = 'Good morning.';
-  else if (hour < 17) greeting = 'Good afternoon.';
+  const weekday = now.toLocaleDateString('en-AU', { weekday: 'short' });
+  const month = now.toLocaleDateString('en-AU', { month: 'short' });
+  document.getElementById('todayDate').textContent = `${weekday} ${now.getDate()} ${month}`;
 
-  const weekday = now.toLocaleDateString('en-AU', { weekday: 'long' });
-  const dom = now.getDate();
-  const month = now.toLocaleDateString('en-AU', { month: 'long' });
-  document.getElementById('todayDate').textContent = `${weekday} ${dom} · ${month}`;
-  document.getElementById('todayGreeting').textContent = greeting;
-
-  const dayCount = config.days.length;
-  if (dayCount === 0) {
-    document.getElementById('todayTitle').innerHTML = `What will you <em>build</em>?`;
-    document.getElementById('todaySub').textContent = `Add a workout day below to begin.`;
-  } else {
-    document.getElementById('todayTitle').innerHTML = `Choose a <em>day</em>.`;
-    document.getElementById('todaySub').textContent = `${dayCount} workout day${dayCount === 1 ? '' : 's'} in your rotation.`;
-  }
-
-  renderTodayStats();
-
-  // Rehab link meta
-  const rehabMeta = document.getElementById('rehabLinkMeta');
-  if (rehabMeta) {
-    const routines = getRehabRoutines();
-    const todayCount = rehabLogs.filter(l => sameDay(new Date(l.timestamp), now)).length;
-    if (routines.length === 0) rehabMeta.textContent = 'supporting work';
-    else if (todayCount > 0) rehabMeta.textContent = `${todayCount} logged today`;
-    else rehabMeta.textContent = `${routines.length} routine${routines.length === 1 ? '' : 's'}`;
-  }
+  const ledger = computeXpLedger();
+  renderTodayStats(ledger);
+  renderTodaySoFar(ledger);
+  renderWarmupStage();
+  renderQuests(ledger);
 
   // Status (rest / injured) link meta
   const statusMeta = document.getElementById('statusLinkMeta');
@@ -2069,22 +2151,193 @@ function renderToday() {
   }
 
   const list = document.getElementById('dayList');
-  if (dayCount === 0) {
-    list.innerHTML = `<div class="empty">No workout days yet.</div>`;
+  if (config.days.length === 0) {
+    list.innerHTML = `<div class="empty">No workout days yet. Add one to start.</div>`;
     return;
   }
   list.innerHTML = config.days.map((day, i) => {
-    const exCount = day.exercises ? day.exercises.length : 0;
+    const exes = day.exercises || [];
+    const exCount = exes.length;
+    const doneIds = new Set(exes.filter(ex => getTodaySetCount(ex.id) > 0).map(ex => ex.id));
     return `
       <div class="day-card" onclick="navWorkout('${day.id}')" data-day-id="${day.id}" data-sort-id="${day.id}">
-        <div class="day-card-num">${pad(i + 1)}</div>
+        <div class="day-card-num">${i + 1}</div>
         <div class="day-card-name">${esc(day.name)}</div>
         <div class="day-card-meta">${exCount} exercise${exCount === 1 ? '' : 's'}</div>
-        <div class="day-card-arrow">→</div>
+        ${exCount ? `<div class="stage-pips">${exes.map(ex => `<i class="${doneIds.has(ex.id) ? 'on' : ''}"></i>`).join('')}</div>` : ''}
+        <div class="day-card-arrow">${doneIds.size ? 'Cont' : 'Start'}</div>
         <div class="drag-handle day-handle" onclick="event.stopPropagation()" aria-label="Drag to reorder">${GRIP}</div>
       </div>
     `;
   }).join('');
+}
+
+// ╔═══════════════════════════════════════════════════════════╗
+// ║  XP / LEVELS / QUESTS                                      ║
+// ║  Derived from the logs on every render: nothing is stored, ║
+// ║  so sync, edits and deletes can never drift out of step.   ║
+// ╚═══════════════════════════════════════════════════════════╝
+const XP_REHAB = 25;       // per rehab / warm-up log
+const XP_ACTIVITY = 40;    // per sport activity
+const XP_PR_BONUS = 50;    // a set that beats the exercise's previous best
+const QUEST_SETS = 9;      // "log N working sets" daily quest
+
+// XP for one lifting set: scales with load x reps (in kg, so lb users aren't inflated)
+function setXp(weight, reps) {
+  const kg = units === 'lb' ? weight / 2.2046 : weight;
+  return 10 + Math.round(Math.max(kg, 1) * reps / 8);
+}
+
+function questsFor(d) {
+  d = d || { sets: 0, prs: 0, rehab: 0, firstLift: null, firstRehab: null };
+  const warmedFirst = d.rehab > 0 && (!d.firstLift || d.firstRehab < d.firstLift);
+  return [
+    { label: 'Warm up before you lift', progress: warmedFirst ? 1 : 0, goal: 1, xp: 40 },
+    { label: `Log ${QUEST_SETS} working sets`, progress: Math.min(d.sets, QUEST_SETS), goal: QUEST_SETS, xp: 80 },
+    { label: 'Set a new record', progress: Math.min(d.prs, 1), goal: 1, xp: 120 },
+  ].map(q => ({ ...q, done: q.progress >= q.goal }));
+}
+
+// Walks every log once. Returns total XP, per-day summaries, and which sets were PRs.
+// PR rule matches getPR(): heavier weight, or more reps at the same weight. The very
+// first set of an exercise sets the baseline and is not a PR.
+function computeXpLedger() {
+  const byDay = new Map();
+  const dayOf = (ts) => {
+    const k = isoDate(new Date(ts));
+    if (!byDay.has(k)) byDay.set(k, { xp: 0, sets: 0, prs: 0, rehab: 0, acts: 0, firstLift: null, firstRehab: null });
+    return byDay.get(k);
+  };
+  const prSets = new Set();
+  const xpBySet = new Map();
+  const best = {};
+  [...logs].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp)).forEach(l => {
+    const w = parseFloat(l.weight) || 0, r = parseInt(l.reps) || 0;
+    const t = new Date(l.timestamp).getTime();
+    const d = dayOf(l.timestamp);
+    const b = best[l.exerciseId];
+    const beats = !b || w > b.w || (w === b.w && r > b.r);
+    let xp = setXp(w, r);
+    if (b && beats) { xp += XP_PR_BONUS; prSets.add(l.timestamp); d.prs++; }
+    if (beats) best[l.exerciseId] = { w, r };
+    xpBySet.set(l.timestamp, xp);
+    d.xp += xp; d.sets++;
+    if (d.firstLift === null || t < d.firstLift) d.firstLift = t;
+  });
+  rehabLogs.forEach(l => {
+    const d = dayOf(l.timestamp);
+    const t = new Date(l.timestamp).getTime();
+    d.xp += XP_REHAB; d.rehab++;
+    if (d.firstRehab === null || t < d.firstRehab) d.firstRehab = t;
+  });
+  activities.forEach(a => { const d = dayOf(a.timestamp); d.xp += XP_ACTIVITY; d.acts++; });
+  let total = 0;
+  byDay.forEach(d => {
+    d.quests = questsFor(d);
+    d.quests.forEach(q => { if (q.done) d.xp += q.xp; });
+    total += d.xp;
+  });
+  return { total, byDay, prSets, xpBySet };
+}
+
+// Level 1 needs 750 XP to clear; level n needs 600 + 150n after that.
+function levelInfo(totalXp) {
+  let level = 1, rem = totalXp, need = 750;
+  while (rem >= need) { rem -= need; level++; need = 600 + 150 * level; }
+  return { level, into: rem, need, pct: rem / need };
+}
+
+// ╔═══════════════════════════════════════════════════════════╗
+// ║  TODAY: SO FAR / WARM-UP / QUESTS                          ║
+// ╚═══════════════════════════════════════════════════════════╝
+// Everything done today in the order it started: lifts (grouped per exercise, across
+// workout days), rehab + warm-up (grouped per exercise) and sport activities.
+function renderTodaySoFar(ledger) {
+  const host = document.getElementById('todaySoFar');
+  if (!host) return;
+  const today = new Date();
+  const isToday = (ts) => sameDay(new Date(ts), today);
+  const rows = [];
+  const groups = new Map();
+  const group = (key, make) => { if (!groups.has(key)) { const g = make(); groups.set(key, g); rows.push(g); } return groups.get(key); };
+
+  logs.filter(l => isToday(l.timestamp)).sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp)).forEach(l => {
+    const day = config.days.find(d => d.id === l.dayId);
+    const g = group('l' + l.exerciseId, () => ({ kind: 'lift', exId: l.exerciseId, name: l.exerciseName, sub: day ? day.name : '', t: new Date(l.timestamp), sets: [], xp: 0, pr: false }));
+    g.sets.push({ w: parseFloat(l.weight) || 0, r: parseInt(l.reps) || 0 });
+    g.xp += ledger.xpBySet.get(l.timestamp) || 0;
+    g.pr = g.pr || ledger.prSets.has(l.timestamp);
+  });
+  rehabLogs.filter(l => isToday(l.timestamp)).sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp)).forEach(l => {
+    const g = group('r' + l.exerciseId, () => ({ kind: 'rehab', name: l.exerciseName, t: new Date(l.timestamp), entries: [], xp: 0 }));
+    g.entries.push(l);
+    g.xp += XP_REHAB;
+  });
+  activities.filter(a => isToday(a.timestamp)).forEach(a => {
+    rows.push({ kind: 'act', name: a.sport, icon: getSportIcon(a.sport), t: new Date(a.timestamp), detail: a.durationMin ? `${a.durationMin} min${a.intensity ? ' · ' + a.intensity : ''}` : 'Logged', xp: XP_ACTIVITY });
+  });
+  rows.sort((a, b) => a.t - b.t);
+
+  const totalSets = rows.reduce((s, r) => s + (r.sets ? r.sets.length : 0), 0);
+  const vol = logs.filter(l => isToday(l.timestamp)).reduce((s, l) => s + (parseFloat(l.weight) || 0) * (parseInt(l.reps) || 0), 0);
+  document.getElementById('soFarCount').textContent = rows.length ? rows.length : '';
+
+  const rowHTML = (r) => {
+    if (r.kind === 'lift') {
+      const top = r.sets.reduce((b, s) => (s.w > b.w || (s.w === b.w && s.r > b.r)) ? s : b, r.sets[0]);
+      const detail = `${r.sub ? esc(r.sub) + ' · ' : ''}${r.sets.length} set${r.sets.length === 1 ? '' : 's'} · top ${top.w}${units} × ${top.r}`;
+      return `<div class="run-row tap" onclick="navHistory('${r.exId}', '${esc(r.name)}')"><div class="run-ico l">⚔</div>
+        <div class="run-name">${esc(r.name)}${r.pr ? '<span class="run-pr">Hi-score</span>' : ''}<small>${detail}</small></div><div class="run-xp">+${r.xp}</div></div>`;
+    }
+    if (r.kind === 'rehab') {
+      const last = r.entries[r.entries.length - 1];
+      const val = formatRehabLogValue(last);
+      const detail = `Warm-up · ${r.entries.length} set${r.entries.length === 1 ? '' : 's'}${val ? ' · ' + esc(val) : ''}`;
+      return `<div class="run-row"><div class="run-ico r">✚</div><div class="run-name">${esc(r.name)}<small>${detail}</small></div><div class="run-xp">+${r.xp}</div></div>`;
+    }
+    return `<div class="run-row"><div class="run-ico a">${r.icon}</div><div class="run-name">${esc(r.name)}<small>Activity · ${esc(r.detail)}</small></div><div class="run-xp">+${r.xp}</div></div>`;
+  };
+
+  host.innerHTML = `
+    <div class="runlog">
+      <div class="runlog-head"><span>Run log</span><span>${totalSets} set${totalSets === 1 ? '' : 's'} · ${Math.round(vol).toLocaleString()}${units}</span></div>
+      ${rows.length ? rows.map(rowHTML).join('') : '<div class="run-empty">Nothing logged yet. Press start.</div>'}
+    </div>`;
+}
+
+// Rehab + warm-up routines, shown above the workout days because they come first.
+function renderWarmupStage() {
+  const host = document.getElementById('warmupStage');
+  if (!host) return;
+  const routines = getRehabRoutines();
+  const todayLogged = rehabLogs.filter(l => sameDay(new Date(l.timestamp), new Date())).length;
+  document.getElementById('warmupCount').textContent = todayLogged ? `${todayLogged} logged` : '';
+  const rows = routines.length === 0
+    ? `<button class="rh" onclick="navRehab()"><div class="rh-box"></div><div class="rh-name">Add a warm-up or rehab routine</div><div class="rh-t">→</div></button>`
+    : routines.map(r => {
+        const exes = r.exercises || [];
+        const done = exes.filter(ex => getTodayRehabLogsFor(ex.id).length >= (parseInt(ex.sets) || 1)).length;
+        const started = exes.some(ex => getTodayRehabLogsFor(ex.id).length > 0);
+        const cls = exes.length && done === exes.length ? 'done' : started ? 'part' : '';
+        return `<button class="rh ${cls}" onclick="navRehabRoutine('${r.id}')"><div class="rh-box"></div><div class="rh-name">${esc(r.name)}</div><div class="rh-t">${done}/${exes.length}</div></button>`;
+      }).join('');
+  host.innerHTML = `
+    <div class="stage0">
+      <div class="stage0-head"><span class="px">Rehab + warm-up</span><button class="stage0-manage" onclick="navRehab()">Manage</button></div>
+      ${rows}
+    </div>`;
+}
+
+function renderQuests(ledger) {
+  const host = document.getElementById('questList');
+  if (!host) return;
+  const quests = questsFor(ledger.byDay.get(isoDate(new Date())));
+  host.innerHTML = quests.map(q => `
+    <div class="quest ${q.done ? 'done' : ''}">
+      <div class="quest-b">${q.done ? '[✓]' : '[ ]'}</div>
+      <div class="quest-l">${esc(q.label)}<div class="quest-bar"><i style="width:${q.progress / q.goal * 100}%"></i></div></div>
+      <div class="quest-x">+${q.xp}</div>
+    </div>`).join('');
 }
 
 // ╔═══════════════════════════════════════════════════════════╗
@@ -2250,57 +2503,62 @@ function computeTodayStats() {
   };
 }
 
-function renderTodayStats() {
+function renderTodayStats(ledger) {
   const host = document.getElementById('todayStats');
   if (!host) return;
-  const dayKeys = getTrainingDays();
-  const totalSessions = dayKeys.size;
-  if (totalSessions === 0) {
-    host.innerHTML = `
-      <div class="streak-card">
-        <div class="streak-flame">○</div>
-        <div class="streak-body">
-          <div class="streak-num"><em>0</em> day streak</div>
-          <div class="streak-label">log a set or activity to start</div>
-        </div>
+  ledger = ledger || computeXpLedger();
+  const L = levelInfo(ledger.total);
+  const todayXp = (ledger.byDay.get(isoDate(new Date())) || { xp: 0 }).xp;
+  const SEG = 16, onSeg = Math.round(L.pct * SEG);
+  const hudHTML = `
+    <div class="hud">
+      <div class="hud-lv"><small>LV</small><b>${L.level}</b></div>
+      <div class="hud-mid">
+        <div class="hud-name"><span>Player 1</span><span>${L.into}/${L.need} XP</span></div>
+        <div class="xpbar">${Array.from({ length: SEG }, (_, i) => `<i class="${i < onSeg ? 'on' : ''}"></i>`).join('')}</div>
       </div>
-    `;
-    return;
-  }
+      <div class="coin" title="XP earned today">${todayXp}</div>
+    </div>`;
 
+  const dayKeys = getTrainingDays();
   const statusKeys = getStatusDaySet();
   const { current, longest, aliveToday, bridgedToday } = computeStreak(dayKeys, statusKeys);
-  const stats = computeTodayStats();
 
-  // Streak banner
+  // Streak sub-label
   const STATUS_LABEL = { rest: 'rest day', injured: 'injured', sick: 'sick', other: 'day off' };
   const todayStatus = statusDayMap()[isoDate(new Date())];
   let streakLabel;
-  if (aliveToday) {
-    streakLabel = 'kept alive today';
-  } else if (bridgedToday && todayStatus) {
+  if (dayKeys.size === 0) streakLabel = 'Log a set or activity to start';
+  else if (aliveToday) streakLabel = 'Kept alive today';
+  else if (bridgedToday && todayStatus) {
     const lbl = STATUS_LABEL[todayStatus.type] || 'rest day';
     streakLabel = current > 0 ? `${lbl} · streak preserved` : lbl;
-  } else if (current > 0) {
-    streakLabel = 'log today to keep it going';
-  } else {
-    streakLabel = 'rest day · start a new streak';
-  }
-  const streakBestHTML = longest > 0
-    ? `<div class="streak-best">best · <em>${longest}</em> day${longest === 1 ? '' : 's'}</div>`
-    : '';
-  const streakHTML = `
-    <div class="streak-card ${current > 0 ? 'alive' : ''}">
-      <div class="streak-flame">${current > 0 ? '🔥' : '○'}</div>
-      <div class="streak-body">
-        <div class="streak-num"><em>${current}</em> day${current === 1 ? '' : 's'}</div>
-        <div class="streak-label">${streakLabel}</div>
-        ${streakBestHTML}
-      </div>
-    </div>
-  `;
+  } else if (current > 0) streakLabel = 'Log today to keep it going';
+  else streakLabel = 'Start a new streak';
+  if (longest > 0) streakLabel += ` · best ${longest}`;
 
-  // Volume tile — show this-week volume + delta vs last week
+  // Mon-Sun strip for this week
+  const monday = startOfWeek(new Date());
+  const todayKey = isoDate(new Date());
+  const strip = 'MTWTFSS'.split('').map((letter, i) => {
+    const d = new Date(monday); d.setDate(monday.getDate() + i);
+    const k = isoDate(d);
+    const cls = [dayKeys.has(k) ? 'on' : statusKeys.has(k) ? 'rest' : '', k === todayKey ? 'today' : ''].join(' ');
+    return `<span class="${cls}">${letter}</span>`;
+  }).join('');
+
+  const comboHTML = `
+    <div class="combo">
+      <div>
+        <div class="combo-label">Combo streak</div>
+        <div class="combo-num">${current} day${current === 1 ? '' : 's'}</div>
+        <div class="combo-sub">${esc(streakLabel)}</div>
+      </div>
+      <div class="week-strip">${strip}</div>
+    </div>`;
+
+  // Weekly stat tiles (kept from the previous design)
+  const stats = computeTodayStats();
   let volNumHTML, volDeltaHTML;
   if (stats.volThisWeek === 0 && stats.volLastWeek === 0) {
     volNumHTML = `<em>—</em>`;
@@ -2316,7 +2574,6 @@ function renderTodayStats() {
       volDeltaHTML = `<div class="stat-tile-delta up">first week</div>`;
     }
   }
-
   const tilesHTML = `
     <div class="stat-grid">
       <div class="stat-tile">
@@ -2334,24 +2591,9 @@ function renderTodayStats() {
         <div class="stat-tile-num"><em>${stats.prCount}</em><span class="unit">PR${stats.prCount === 1 ? '' : 's'}</span></div>
         <div class="stat-tile-delta">across all lifts</div>
       </div>
-    </div>
-  `;
+    </div>`;
 
-  // Level bar — every 10 sessions = a level
-  const level = Math.floor(totalSessions / 10) + 1;
-  const intoLevel = totalSessions % 10;
-  const pct = (intoLevel / 10) * 100;
-  const levelHTML = `
-    <div class="level-bar">
-      <div class="level-row">
-        <div class="level-name">Tier <span class="level-num">${level}</span></div>
-        <div class="level-xp">${intoLevel} / 10 sessions</div>
-      </div>
-      <div class="level-track"><div class="level-fill" style="width: ${pct}%"></div></div>
-    </div>
-  `;
-
-  host.innerHTML = streakHTML + tilesHTML + levelHTML;
+  host.innerHTML = hudHTML + comboHTML + tilesHTML;
 }
 
 // ╔═══════════════════════════════════════════════════════════╗
@@ -2376,11 +2618,13 @@ function renderWorkout() {
   // Today's volume across all exercises in this day
   const todayLogs = (day.exercises || []).flatMap(ex => getTodayLogsFor(ex.id));
   const vol = todayLogs.reduce((s, l) => s + (parseFloat(l.weight) || 0) * (parseInt(l.reps) || 0), 0);
-  if (todayLogs.length > 0) {
-    document.getElementById('workoutVol').innerHTML = `<b>${vol.toLocaleString()}</b> ${units} moved · ${todayLogs.length} set${todayLogs.length === 1 ? '' : 's'}`;
-  } else {
-    document.getElementById('workoutVol').innerHTML = '';
-  }
+  const targetTotal = (day.exercises || []).reduce((s, ex) => s + (parseInt(ex.sets) || 3), 0);
+  const ledger = computeXpLedger();
+  const dayXp = todayLogs.reduce((s, l) => s + (ledger.xpBySet.get(l.timestamp) || 0), 0);
+  const hiScores = todayLogs.filter(l => ledger.prSets.has(l.timestamp)).length;
+  document.getElementById('workoutVol').innerHTML = targetTotal
+    ? `<b>${todayLogs.length}/${targetTotal}</b> sets · <b>${hiScores}</b> hi-score${hiScores === 1 ? '' : 's'} · <b>+${dayXp}</b> XP${vol ? ` · ${Math.round(vol).toLocaleString()} ${units}` : ''}`
+    : '';
 
   const list = document.getElementById('exerciseList');
   if (!day.exercises || day.exercises.length === 0) {
@@ -2465,6 +2709,7 @@ function exerciseCardHTML(ex, i) {
             ${shareTag}
           </div>
         </div>
+        <div class="hp" aria-label="${todayCount} of ${targetSets} sets done">${Array.from({ length: targetSets }, (_, k) => `<i class="${k < todayCount ? 'off' : ''}"></i>`).join('')}</div>
         <button class="ex-check ${checked ? 'checked' : ''}" onclick="toggleCheck('${ex.id}')">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l6 6L20 6"/></svg>
         </button>
@@ -2504,8 +2749,21 @@ async function logSet(dayId, exId, exName, setIndex) {
   if (setIndex !== null) entry.setIndex = setIndex;
   if (rpe !== null) entry.rpe = rpe;
 
-  await addLogToServer(entry);
+  // Capture what we need for the effects before the re-render replaces the card
+  const btn = setIndex === null
+    ? document.querySelector(`#ex-${exId} .log-save`)
+    : document.querySelector(`[data-set-row="${exId}-${setIndex}"] .set-done-btn`);
+  const rect = btn ? btn.getBoundingClientRect() : null;
+  const levelBefore = levelInfo(computeXpLedger().total).level;
+
+  const saved = await addLogToServer(entry);
   checkedExercises.add(exId);
+  const ledger = computeXpLedger();
+  const xp = ledger.xpBySet.get(saved.timestamp) || 0;
+  if (rect) xpFloat(`+${xp} XP`, rect.left, rect.top);
+  const isPR = ledger.prSets.has(saved.timestamp);
+  if (isPR) arcadeBanner('New hi-score!');
+  if (levelInfo(ledger.total).level > levelBefore) setTimeout(() => arcadeBanner(`Level up! LV ${levelInfo(ledger.total).level}`, 'lv'), isPR ? 1700 : 0);
   toast(`Logged ${weight}${units} × ${reps}`);
   // Start rest timer
   restStart(dayId, exId);
@@ -2562,6 +2820,23 @@ function restStop() {
 // ╔═══════════════════════════════════════════════════════════╗
 // ║  PR DETECTION                                              ║
 // ╚═══════════════════════════════════════════════════════════╝
+function xpFloat(text, x, y) {
+  const el = document.createElement('div');
+  el.className = 'xp-float';
+  el.textContent = text;
+  el.style.left = Math.max(8, x - 10) + 'px';
+  el.style.top = y + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1000);
+}
+function arcadeBanner(text, cls) {
+  const el = document.createElement('div');
+  el.className = 'banner ' + (cls || '');
+  el.innerHTML = `<div>${esc(text)}</div>`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1800);
+}
+
 function getPR(exerciseId) {
   const exLogs = logs.filter(l => l.exerciseId === exerciseId);
   if (exLogs.length === 0) return null;
