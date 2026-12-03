@@ -1496,7 +1496,9 @@ body::after {
   background: color-mix(in srgb, var(--cyan) 5%, var(--bg));
   box-shadow: 0 0 calc(14px * var(--g)) color-mix(in srgb, var(--cyan) 14%, transparent);
 }
-.runlog-head { display: flex; justify-content: space-between; gap: 8px; font-family: var(--px); font-size: 7px; color: var(--cyan); margin-bottom: 6px; text-transform: uppercase; }
+.runlog-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--px); font-size: 7px; color: var(--cyan); margin-bottom: 6px; text-transform: uppercase; }
+.runlog-add { font-family: var(--px); font-size: 7px; text-transform: uppercase; color: var(--cyan); background: none; border: 2px solid var(--cyan); padding: 5px 7px; cursor: pointer; flex-shrink: 0; }
+.runlog-add:active { background: color-mix(in srgb, var(--cyan) 15%, transparent); }
 .run-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px dashed color-mix(in srgb, var(--cyan) 30%, transparent); }
 .run-row:first-of-type { border-top: 0; }
 .run-row.tap { cursor: pointer; }
@@ -2330,7 +2332,7 @@ function renderTodaySoFar(ledger) {
 
   host.innerHTML = `
     <div class="runlog">
-      <div class="runlog-head"><span>Run log</span><span>${totalSets} set${totalSets === 1 ? '' : 's'} · ${Math.round(vol).toLocaleString()}${units}</span></div>
+      <div class="runlog-head"><span>Run log · ${totalSets} set${totalSets === 1 ? '' : 's'} · ${Math.round(vol).toLocaleString()}${units}</span><button class="runlog-add" onclick="showAddActivityModal()">+ Activity</button></div>
       ${rows.length ? rows.map(rowHTML).join('') : '<div class="run-empty">Nothing logged yet. Press start.</div>'}
     </div>`;
 }
@@ -4367,6 +4369,7 @@ function showAddActivityModal(presetDate) {
     if (noteVal) entry.note = noteVal;
     await addActivityToServer(entry);
     closeModal();
+    if (currentView === 'today') renderToday();
     if (currentView === 'journal') renderJournal();
     if (selectedDayDetail) renderDayDetail(selectedDayDetail);
     toast(`${icon} ${sport} logged`);
@@ -4379,6 +4382,7 @@ function confirmDeleteActivity(timestamp, sport) {
     { label: 'Delete', cls: 'danger', action: async () => {
       await deleteActivityFromServer(timestamp);
       closeModal();
+      if (currentView === 'today') renderToday();
       if (currentView === 'journal') renderJournal();
       if (selectedDayDetail) renderDayDetail(selectedDayDetail);
       toast('Removed');
